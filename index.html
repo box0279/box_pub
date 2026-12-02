@@ -135,12 +135,28 @@
         /* 手机适配 */
         @media (max-width: 768px) {
             body { align-items: flex-start; }
-            .glass-container { flex-direction: column; height: auto; margin: 15px; max-width: 100%; }
+            .glass-container { flex-direction: column; height: auto; margin: 58px 15px 15px; max-width: 100%; }
             .sidebar { width: 100%; height: auto; max-height: none; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
             /* 手机上限制列表高度 */
             #menu-list { max-height: 200px; }
             .content-area { padding: 20px; height: auto; }
             .markdown-body .coin-pair { grid-template-columns: 1fr; }
+        }
+
+        .map-menu {
+            position: fixed; top: 18px; right: 18px; z-index: 30;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 14px; border-radius: 999px;
+            color: #e0f2fe; text-decoration: none; font-size: 14px; letter-spacing: 1px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .map-menu:hover {
+            color: #fff; border-color: rgba(125, 211, 252, 0.8);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
         }
 
         .footer { text-align: center; margin-top: 50px; font-size: 12px; color: rgba(255,255,255,0.2); }
@@ -152,6 +168,8 @@
     </style>
 </head>
 <body>
+
+    <a class="map-menu" href="https://map.box.pub/" target="_blank" rel="noopener">地图</a>
 
     <div class="glass-container">
         <nav class="sidebar">
