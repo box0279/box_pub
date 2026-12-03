@@ -268,7 +268,35 @@
     .timeline-hint { font-size: 12px; color: #94a3b8; }
     .timeline-bar .float-body { gap: 6px; }
     #time-label { color: #38bdf8; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 13px; }
-    #time-slider { width: 100%; height: 6px; accent-color: #38bdf8; cursor: ew-resize; }
+    .timeline-grip {
+      flex-shrink: 0; width: 18px; height: 14px; margin-right: 2px;
+      background:
+        linear-gradient(#7dd3fc, #7dd3fc) 0 1px / 18px 2px no-repeat,
+        linear-gradient(#7dd3fc, #7dd3fc) 0 6px / 18px 2px no-repeat,
+        linear-gradient(#7dd3fc, #7dd3fc) 0 11px / 18px 2px no-repeat;
+    }
+    #time-slider {
+      width: 100%; height: 28px; margin: 2px 0 0; cursor: grab;
+      -webkit-appearance: none; appearance: none; background: transparent;
+    }
+    #time-slider:active { cursor: grabbing; }
+    #time-slider::-webkit-slider-runnable-track {
+      height: 8px; border-radius: 999px; background: rgba(125, 211, 252, 0.35);
+    }
+    #time-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 26px; height: 26px; margin-top: -9px; border-radius: 50%;
+      background: #38bdf8; border: 3px solid #f8fafc;
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.35);
+    }
+    #time-slider::-moz-range-track {
+      height: 8px; border-radius: 999px; background: rgba(125, 211, 252, 0.35);
+    }
+    #time-slider::-moz-range-thumb {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #38bdf8; border: 3px solid #f8fafc;
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.35);
+    }
     @media (max-width: 1100px) {
       .event-feed, .event-feed.writing-feed,
       body[data-lens="writing"] .event-feed.writing-feed { max-height: none; }
@@ -284,12 +312,17 @@
     }
     body[data-lens="writing"] .essay-win.collapsed {
       top: 16px; right: 16px; bottom: auto; left: auto;
-      width: max-content; max-width: 220px; height: auto; max-height: none;
-      padding: 0; border-radius: 8px;
+      width: 280px; max-width: calc(100vw - 32px); height: auto; max-height: none;
+      padding: 10px 12px; border-radius: 10px;
       border: 1px solid rgba(192, 132, 252, 0.35);
     }
+    body[data-lens="writing"] .essay-win.collapsed .float-chrome {
+      align-items: flex-start; background: transparent; border: none; padding: 0;
+    }
     body[data-lens="writing"] .essay-win.collapsed .float-title {
-      overflow: hidden; text-overflow: ellipsis; max-width: 160px;
+      white-space: normal; overflow: hidden; text-overflow: unset; max-width: none;
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+      line-height: 1.4; min-height: 2.8em;
     }
     /* 竖屏：标题在上，地图在中，列表在下，文章铺满 */
     @media (max-aspect-ratio: 1/1) {
@@ -320,8 +353,8 @@
         width: 100%; height: 100%; max-width: none; max-height: none;
       }
       body[data-lens="writing"] .essay-win.collapsed {
-        top: 136px; right: 8px; bottom: auto; left: auto; z-index: 21;
-        width: max-content; max-width: 46vw; height: auto;
+        top: 132px; right: 8px; bottom: auto; left: 8px; z-index: 21;
+        width: auto; max-width: none; height: auto;
       }
     }
     @media (orientation: landscape) and (max-height: 520px) {
@@ -330,7 +363,7 @@
       .left-panel { max-height: calc(100vh - 108px); }
     }
   </style>
-  <script type="module" crossorigin src="/assets/map-B12ZOPhO.js"></script>
+  <script type="module" crossorigin src="/assets/map-CbG1Hifr.js"></script>
 </head>
 <body>
   <div id="map"></div>
@@ -383,6 +416,7 @@
   <!-- 底部：时间轴回溯控制条 -->
   <div class="timeline-bar float-win" id="timeline-box">
     <div class="timeline-header float-chrome">
+      <span class="timeline-grip" aria-hidden="true"></span>
       <span class="float-title">时间轴</span>
       <span id="time-label">加载中...</span>
       <button class="float-toggle" type="button" aria-expanded="true" aria-label="缩小时间轴">−</button>
