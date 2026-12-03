@@ -312,17 +312,25 @@
     }
     body[data-lens="writing"] .essay-win.collapsed {
       top: 16px; right: 16px; bottom: auto; left: auto;
-      width: 280px; max-width: calc(100vw - 32px); height: auto; max-height: none;
-      padding: 10px 12px; border-radius: 10px;
+      width: 380px; max-width: calc(100vw - 32px); height: auto; max-height: none;
+      padding: 10px 12px 12px; border-radius: 10px;
       border: 1px solid rgba(192, 132, 252, 0.35);
     }
+    .essay-card-copy { flex: 1; min-width: 0; }
+    .essay-peek { display: none; }
     body[data-lens="writing"] .essay-win.collapsed .float-chrome {
       align-items: flex-start; background: transparent; border: none; padding: 0;
     }
     body[data-lens="writing"] .essay-win.collapsed .float-title {
-      white-space: normal; overflow: hidden; text-overflow: unset; max-width: none;
+      white-space: normal; overflow: hidden; max-width: none;
       display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-      line-height: 1.4; min-height: 2.8em;
+      line-height: 1.4; min-height: 0;
+    }
+    body[data-lens="writing"] .essay-win.collapsed .essay-peek {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5;
+      overflow: hidden; margin: 6px 0 0; color: #e2e8f0;
+      font-size: 13px; line-height: 1.45; min-height: calc(1.45em * 5);
+      white-space: normal;
     }
     /* 竖屏：标题在上，地图在中，列表在下，文章铺满 */
     @media (max-aspect-ratio: 1/1) {
@@ -363,7 +371,7 @@
       .left-panel { max-height: calc(100vh - 108px); }
     }
   </style>
-  <script type="module" crossorigin src="/assets/map-CbG1Hifr.js"></script>
+  <script type="module" crossorigin src="/assets/map-kfxta7Z4.js"></script>
 </head>
 <body>
   <div id="map"></div>
@@ -403,7 +411,10 @@
 
   <aside class="essay-win float-win hidden" id="essay-win">
     <div class="float-chrome">
-      <span class="float-title">问道</span>
+      <span class="essay-card-copy">
+        <span class="float-title">问道</span>
+        <p class="essay-peek"></p>
+      </span>
       <button class="float-toggle" type="button" aria-expanded="true" aria-label="缩小问道">−</button>
     </div>
     <div class="float-body">
