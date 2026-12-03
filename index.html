@@ -346,6 +346,11 @@
         position: absolute; left: 8px; right: 8px; bottom: 96px; z-index: 10;
         max-height: 42vh; overflow: hidden;
       }
+      /* 问道要把上方留给最小化文章；名山大川和金融事件的列表贴着顶栏向下铺开 */
+      body:not([data-lens="writing"]) .left-panel .float-body {
+        top: 132px;
+        max-height: none;
+      }
       .timeline-bar,
       body.essay-open .timeline-bar,
       body[data-lens="writing"] .timeline-bar,
@@ -371,7 +376,7 @@
       .left-panel { max-height: calc(100vh - 108px); }
     }
   </style>
-  <script type="module" crossorigin src="/assets/map-kfxta7Z4.js"></script>
+  <script type="module" crossorigin src="/assets/map-0dCRexry.js"></script>
 </head>
 <body>
   <div id="map"></div>
