@@ -332,43 +332,39 @@
       font-size: 13px; line-height: 1.45; min-height: calc(1.45em * 5);
       white-space: normal;
     }
-    /* 竖屏：标题在上，地图在中，列表在下，文章铺满 */
-    @media (max-aspect-ratio: 1/1) {
-      .left-panel { display: contents; }
-      #domain-bar {
-        position: absolute; top: 8px; left: 8px; right: 8px; z-index: 12;
-        width: auto; max-width: none;
-      }
-      .left-panel.collapsed #domain-bar { right: auto; width: max-content; max-width: calc(100vw - 16px); }
-      #domain-bar .hud-btn { min-height: 36px; }
-      .writing-search { flex: 1 1 100%; min-width: 0; }
-      .left-panel .float-body {
-        position: absolute; left: 8px; right: 8px; bottom: 96px; z-index: 10;
-        max-height: 42vh; overflow: hidden;
-      }
-      /* 问道要把上方留给最小化文章；名山大川和金融事件的列表贴着顶栏向下铺开 */
-      body:not([data-lens="writing"]) .left-panel .float-body {
-        top: 132px;
-        max-height: none;
-      }
-      .timeline-bar,
-      body.essay-open .timeline-bar,
-      body[data-lens="writing"] .timeline-bar,
-      body[data-lens="writing"].essay-open .timeline-bar {
-        left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none;
-        padding: 8px 12px;
-      }
-      .timeline-hint { display: none; }
-      body[data-lens="writing"] .left-panel,
-      body[data-lens="writing"] .timeline-bar { max-width: none; }
-      body[data-lens="writing"] .essay-win {
-        top: 0; right: 0; bottom: 0; left: 0; z-index: 20;
-        width: 100%; height: 100%; max-width: none; max-height: none;
-      }
-      body[data-lens="writing"] .essay-win.collapsed {
-        top: 132px; right: 8px; bottom: auto; left: 8px; z-index: 21;
-        width: auto; max-width: none; height: auto;
-      }
+    /* 竖屏由脚本标成 stack：顶栏在上，列表占据顶栏（和问道卡片）到时间轴之间 */
+    body[data-layout="stack"] .left-panel { display: contents; }
+    body[data-layout="stack"] #domain-bar {
+      position: absolute; top: 8px; left: 8px; right: 8px; z-index: 12;
+      width: auto; max-width: none;
+    }
+    body[data-layout="stack"] .left-panel.collapsed #domain-bar { right: auto; width: max-content; max-width: calc(100vw - 16px); }
+    body[data-layout="stack"] #domain-bar .hud-btn { min-height: 36px; }
+    body[data-layout="stack"] .writing-search { flex: 1 1 100%; min-width: 0; }
+    body[data-layout="stack"] .left-panel .float-body {
+      position: absolute; left: 8px; right: 8px; z-index: 10;
+      max-height: none; overflow: hidden;
+    }
+    body[data-layout="stack"] .timeline-bar,
+    body[data-layout="stack"].essay-open .timeline-bar,
+    body[data-layout="stack"][data-lens="writing"] .timeline-bar,
+    body[data-layout="stack"][data-lens="writing"].essay-open .timeline-bar {
+      left: 8px; right: 8px; bottom: 8px; top: auto; width: auto; max-width: none;
+      padding: 8px 12px;
+    }
+    body[data-layout="stack"] .timeline-bar.collapsed {
+      right: auto; width: max-content; max-width: calc(100vw - 16px);
+    }
+    body[data-layout="stack"] .timeline-hint { display: none; }
+    body[data-layout="stack"] .left-panel,
+    body[data-layout="stack"] .timeline-bar { max-width: none; }
+    body[data-layout="stack"][data-lens="writing"] .essay-win {
+      top: 0; right: 0; bottom: 0; left: 0; z-index: 20;
+      width: 100%; height: 100%; max-width: none; max-height: none;
+    }
+    body[data-layout="stack"][data-lens="writing"] .essay-win.collapsed {
+      top: 8px; right: 8px; bottom: auto; left: 8px; z-index: 21;
+      width: auto; max-width: none; height: auto;
     }
     @media (orientation: landscape) and (max-height: 520px) {
       .timeline-hint { display: none; }
@@ -376,7 +372,7 @@
       .left-panel { max-height: calc(100vh - 108px); }
     }
   </style>
-  <script type="module" crossorigin src="/assets/map-0dCRexry.js"></script>
+  <script type="module" crossorigin src="/assets/map-CSJmQgiI.js"></script>
 </head>
 <body>
   <div id="map"></div>
