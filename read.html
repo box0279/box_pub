@@ -51,12 +51,16 @@
         .lane-other h3 { color: #94a3b8; font-size: 0.95rem; margin-top: 16px; }
         .lane-note { margin: 0 0 12px; color: #64748b; font-size: 12px; line-height: 1.5; }
         #other-list { max-height: 140px; overflow-y: auto; }
+        .portal-links {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
+        }
         .map-link {
-            display: block; margin-top: 14px; padding: 8px 12px; border-radius: 12px;
+            display: block; margin-top: 0; padding: 8px 12px; border-radius: 12px;
             color: #94a3b8; text-decoration: none; font-size: 13px; letter-spacing: 1px;
             border: 1px solid rgba(148, 163, 184, 0.25); text-align: center;
         }
         .map-link:hover { color: #e0f2fe; border-color: rgba(56, 189, 248, 0.45); }
+        .yi-portal { color: #7dd3fc; }
 
         /* === 新增：灵犀搜索框 === */
         .search-box {
@@ -177,7 +181,10 @@
                 <h3>杂记</h3>
                 <div id="other-list"></div>
             </section>
-            <a class="map-link" href="/">星图</a>
+            <div class="portal-links">
+                <a class="map-link" href="/">星图</a>
+                <a class="map-link yi-portal" href="https://yi.pub" target="_blank" rel="noopener noreferrer">地书 · yi.pub</a>
+            </div>
         </nav>
 
         <main class="content-area">

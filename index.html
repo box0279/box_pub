@@ -27,6 +27,11 @@
     }
     #domain-bar { flex-wrap: wrap; align-items: center; }
     #domain-bar .hud-btn { flex: 0 1 auto; font-size: 11px; padding: 6px 8px; }
+    a.yi-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; color: #7dd3fc;
+    }
+    a.yi-link:hover { background: rgba(56, 189, 248, 0.16); color: #e0f2fe; }
     .writing-search {
       flex: 1 1 140px; min-width: 120px; height: 28px;
       border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 6px;
@@ -438,7 +443,7 @@
       .left-panel { max-height: calc(100vh - 108px); }
     }
   </style>
-  <script type="module" crossorigin src="/assets/map-DViroVkJ.js"></script>
+  <script type="module" crossorigin src="/assets/map-CvKTc5N9.js"></script>
 </head>
 <body>
   <div id="map"></div>
@@ -450,6 +455,7 @@
       <button class="hud-btn" data-domain="nature">五行灵气地图</button>
       <button class="hud-btn" data-domain="macro">经济金融事件</button>
       <input id="writing-search" class="writing-search" type="search" placeholder="搜索正文" aria-label="搜索正文">
+      <a class="hud-btn yi-link" href="https://yi.pub" target="_blank" rel="noopener noreferrer" title="未来世界地书 · 高维符文常量池">yi.pub ↗</a>
       <button class="float-toggle" type="button" aria-expanded="true" aria-label="缩小事件列表">−</button>
     </div>
     <div class="float-body">
