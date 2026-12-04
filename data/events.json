@@ -148,6 +148,7 @@
     {"id":"n005","domain":"nature","timestamp":"2026-11-18","title":"湖北武当山 · 汉江流域古建筑群与丹霞岩壁","sector":"自然风物/山川档案","lng":111.0044,"lat":32.4008,"amplitude":8.5,"links":["n007"],"summary":"七十二峰朝大顶，地形聚气藏风，人文与自然高度融合。"},
     {"id":"n006","domain":"nature","timestamp":"2026-11-22","title":"河南嵩山 · 中岳太室少室古老变质岩地质带","sector":"自然风物/山川档案","lng":113.0258,"lat":34.4847,"amplitude":8,"links":["n007"],"summary":"五代同堂地质剖面，山体稳固厚重，居天下之中。"},
     {"id":"n007","domain":"nature","timestamp":"2026-11-26","title":"安徽黄山 · 花岗岩峰林与温泉云海奇观","sector":"自然风物/山川档案","lng":118.1694,"lat":30.1333,"amplitude":8.9,"links":["n008"],"summary":"奇松怪石云海温泉四绝俱全，山体晶格刚健峻拔。"},
-    {"id":"n008","domain":"nature","timestamp":"2026-11-30","title":"浙江天台山 · 浙东水系源头与石梁飞瀑静谧谷","sector":"自然风物/山川档案","lng":121.0315,"lat":29.1422,"amplitude":8.1,"links":[],"summary":"山水清音幽深，林泉叠瀑，最宜收官静养。"}
+    {"id":"n008","domain":"nature","timestamp":"2026-11-30","title":"浙江天台山 · 浙东水系源头与石梁飞瀑静谧谷","sector":"自然风物/山川档案","lng":121.0315,"lat":29.1422,"amplitude":8.1,"links":[],"summary":"山水清音幽深，林泉叠瀑，最宜收官静养。"},
+    {"id":"n009","domain":"nature","timestamp":"2026-12-02","title":"湖南张家界 · 黄石寨摘星台","sector":"自然风物/山川档案","lng":110.4312,"lat":29.329,"amplitude":8.6,"links":[],"summary":"黄石寨顶的观景台，位于森林公园西南角，可俯瞰峰林。"}
   ]
 }
