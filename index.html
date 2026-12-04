@@ -43,7 +43,7 @@
     .tag-chip.active { background: rgba(192, 132, 252, 0.32); color: #faf5ff; }
     .lane { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; overflow: hidden; }
     .lane.hidden { display: none; }
-    .tag-bar, .lane-label, .asset-bar, .price-board { flex-shrink: 0; }
+    .tag-bar, .lane-label, .asset-bar, .price-board, #wuxing-bar { flex-shrink: 0; }
     .hud-btn {
       flex: 1; background: transparent; border: none; color: #94a3b8;
       padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.2s; white-space: nowrap;
@@ -65,6 +65,20 @@
     .hud-btn[data-asset="xiandao"].active { background: rgba(196, 181, 253, 0.2); color: #ddd6fe; }
     .hud-btn[data-asset="jinjian"].active { background: rgba(190, 242, 100, 0.16); color: #ecfccb; }
     .hud-btn[data-asset="pork"].active { background: rgba(251, 113, 133, 0.18); color: #fecdd3; }
+    #wuxing-bar { flex-wrap: wrap; }
+    #wuxing-bar.hidden { display: none; }
+    #wuxing-bar .hud-btn { flex: 1 1 auto; font-size: 11px; padding: 6px 8px; }
+    #wuxing-bar .hud-btn[data-wuxing="wood"] { color: #34d399; }
+    #wuxing-bar .hud-btn[data-wuxing="fire"] { color: #fb7185; }
+    #wuxing-bar .hud-btn[data-wuxing="earth"] { color: #fbbf24; }
+    #wuxing-bar .hud-btn[data-wuxing="metal"] { color: #f8fafc; }
+    #wuxing-bar .hud-btn[data-wuxing="water"] { color: #38bdf8; }
+    #wuxing-bar .hud-btn[data-wuxing="all"].active { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+    #wuxing-bar .hud-btn[data-wuxing="wood"].active { background: rgba(52, 211, 153, 0.2); color: #34d399; }
+    #wuxing-bar .hud-btn[data-wuxing="fire"].active { background: rgba(251, 113, 133, 0.2); color: #fb7185; }
+    #wuxing-bar .hud-btn[data-wuxing="earth"].active { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+    #wuxing-bar .hud-btn[data-wuxing="metal"].active { background: rgba(248, 250, 252, 0.16); color: #f8fafc; }
+    #wuxing-bar .hud-btn[data-wuxing="water"].active { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
 
     /* 左上角事件流列表框 */
     .lane-label {
@@ -115,6 +129,11 @@
     .pill-jinjian { color: #ecfccb; background: rgba(190, 242, 100, 0.16); }
     .pill-pork { color: #fecdd3; background: rgba(251, 113, 133, 0.16); }
     .pill-ctx { color: #94a3b8; background: rgba(148, 163, 184, 0.14); font-weight: 500; }
+    .pill-wood { color: #34d399; background: rgba(16, 185, 129, 0.16); }
+    .pill-fire { color: #fb7185; background: rgba(244, 63, 94, 0.16); }
+    .pill-earth { color: #fbbf24; background: rgba(245, 158, 11, 0.16); }
+    .pill-metal { color: #f8fafc; background: rgba(226, 232, 240, 0.16); }
+    .pill-water { color: #38bdf8; background: rgba(14, 165, 233, 0.16); }
     .pill-writing { color: #f3e8ff; background: rgba(192, 132, 252, 0.18); }
     .writing-item { border-left-color: #c084fc; }
     .writing-item .event-title { color: #e9d5ff; }
@@ -150,6 +169,16 @@
     .sev-low { border-left-color: #34d399; }
     .sev-low .event-title { color: #6ee7b7; }
     .sev-low .event-amp { color: #34d399; }
+    .event-item.wx-wood { border-left-color: #10b981; }
+    .event-item.wx-wood .event-title, .event-item.wx-wood .event-amp { color: #6ee7b7; }
+    .event-item.wx-fire { border-left-color: #f43f5e; }
+    .event-item.wx-fire .event-title, .event-item.wx-fire .event-amp { color: #fda4af; }
+    .event-item.wx-earth { border-left-color: #f59e0b; }
+    .event-item.wx-earth .event-title, .event-item.wx-earth .event-amp { color: #fcd34d; }
+    .event-item.wx-metal { border-left-color: #e2e8f0; }
+    .event-item.wx-metal .event-title, .event-item.wx-metal .event-amp { color: #f8fafc; }
+    .event-item.wx-water { border-left-color: #0ea5e9; }
+    .event-item.wx-water .event-title, .event-item.wx-water .event-amp { color: #7dd3fc; }
 
     /* 点击后放大展开的多行详情状态 */
     .event-item.expanded {
@@ -180,6 +209,41 @@
     .tag {
       padding: 1px 6px; border-radius: 4px; background: rgba(148, 163, 184, 0.18); color: #e2e8f0;
     }
+    .qi-bias { letter-spacing: 0.04em; }
+    .qi-meters { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+    .qi-meter-label { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #94a3b8; }
+    .qi-meter { height: 6px; border-radius: 99px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+    .qi-meter > span { display: block; height: 100%; border-radius: inherit; }
+    .qi-meter.pressure > span { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .qi-meter.estimate > span { background: linear-gradient(90deg, #64748b, #cbd5e1); }
+    .qi-meter.verified > span { background: linear-gradient(90deg, #0ea5e9, #67e8f9); }
+    .qi-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .qi-gallery figure { margin: 0; min-width: 0; }
+    .qi-gallery img, .qi-gallery video {
+      width: 100%; max-width: 100%; max-height: 140px; object-fit: cover; border-radius: 8px;
+      display: block; background: rgba(2, 6, 23, 0.45);
+    }
+    .qi-gallery img { cursor: zoom-in; }
+    .qi-gallery video { cursor: auto; max-height: 180px; object-fit: contain; background: #020617; }
+    .qi-gallery figcaption { font-size: 11px; color: #94a3b8; margin-top: 4px; line-height: 1.4; }
+    .img-missing {
+      min-height: 88px; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 12px; border-radius: 8px;
+      border: 1px dashed rgba(56, 189, 248, 0.35); color: #94a3b8;
+      background: rgba(15, 23, 42, 0.35); font-size: 12px;
+    }
+    .qi-lightbox {
+      position: fixed; inset: 0; z-index: 40; padding: 24px; cursor: zoom-out;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(2, 6, 23, 0.9);
+    }
+    .qi-lightbox.hidden { display: none; }
+    .qi-lightbox figure { margin: 0; max-width: min(920px, 100%); }
+    .qi-lightbox img { max-width: 100%; max-height: 80vh; border-radius: 12px; display: block; }
+    .qi-lightbox figcaption { text-align: center; color: #cbd5e1; font-size: 13px; margin-top: 8px; }
+    body[data-layout="stack"] .event-row-header { flex-wrap: wrap; }
+    body[data-layout="stack"] .event-title { flex: 1 1 120px; min-width: 0; }
+    body[data-layout="stack"] .qi-gallery { grid-template-columns: 1fr; }
 
     /* 事件列表底部：当前标的的价格小窗，宽度与列表对齐 */
     .price-board {
@@ -374,7 +438,7 @@
       .left-panel { max-height: calc(100vh - 108px); }
     }
   </style>
-  <script type="module" crossorigin src="/assets/map-sjxQ3hjn.js"></script>
+  <script type="module" crossorigin src="/assets/map-DViroVkJ.js"></script>
 </head>
 <body>
   <div id="map"></div>
@@ -383,12 +447,20 @@
   <div class="left-panel float-win" id="event-win">
     <div class="hud-bar float-chrome" id="domain-bar">
       <button class="hud-btn active" data-domain="writing">问道</button>
-      <button class="hud-btn" data-domain="nature">名山大川图谱</button>
+      <button class="hud-btn" data-domain="nature">五行灵气地图</button>
       <button class="hud-btn" data-domain="macro">经济金融事件</button>
       <input id="writing-search" class="writing-search" type="search" placeholder="搜索正文" aria-label="搜索正文">
       <button class="float-toggle" type="button" aria-expanded="true" aria-label="缩小事件列表">−</button>
     </div>
     <div class="float-body">
+    <div class="hud-bar hidden" id="wuxing-bar" title="按主属性或辅属性筛选洞天。点开一座山后，地脉连到的邻居仍会点亮。">
+      <button class="hud-btn active" data-wuxing="all">全部</button>
+      <button class="hud-btn" data-wuxing="wood">木 · 生发</button>
+      <button class="hud-btn" data-wuxing="fire">火 · 照室</button>
+      <button class="hud-btn" data-wuxing="earth">土 · 厚重</button>
+      <button class="hud-btn" data-wuxing="metal">金 · 肃降</button>
+      <button class="hud-btn" data-wuxing="water">水 · 归藏</button>
+    </div>
     <div class="hud-bar asset-bar hidden" id="asset-bar" title="同一事件可同时计入多种商品。只影响一种的不会出现在另一种的信号里。标成「关联」的是一跳邻居，不是同类信号。">
       <button class="hud-btn active" data-asset="all">全部</button>
       <button class="hud-btn" data-asset="gold">黄金</button>
@@ -439,6 +511,13 @@
       <div class="timeline-hint">左右拖动或滚轮微调 · 点击条目或价格泡泡可展开并定位</div>
       <input id="time-slider" type="range" min="0" max="100" value="100" />
     </div>
+  </div>
+
+  <div id="qi-lightbox" class="qi-lightbox hidden" hidden>
+    <figure>
+      <img alt="">
+      <figcaption hidden></figcaption>
+    </figure>
   </div>
 
 </body>
