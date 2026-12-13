@@ -321,6 +321,18 @@
     .essay-win.hidden { display: none; }
     .essay-win .float-body { overflow: auto; min-height: 0; }
     .essay-body { font-size: 14px; line-height: 1.75; color: #e2e8f0; overflow-wrap: anywhere; }
+    .essay-body img {
+      max-width: 100%; height: auto; display: block; margin: 12px auto;
+      border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .essay-body .coin-pair {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 16px;
+    }
+    .essay-body .coin-pair figure { margin: 0; }
+    .essay-body .coin-pair img { width: 100%; margin: 0; }
+    .essay-body figcaption { text-align: center; color: #94a3b8; font-size: 12px; margin-top: 6px; }
+    body[data-layout="stack"] .essay-body .coin-pair { grid-template-columns: 1fr; }
     .essay-body pre, .essay-body code { white-space: pre-wrap; word-break: break-word; }
     .essay-body h1, .essay-body h2, .essay-body h3 { color: #faf5ff; font-size: 18px; line-height: 1.4; margin: 12px 0 8px; }
     .essay-body p { margin: 8px 0; }
